@@ -13,6 +13,7 @@ There are currently no binary downloads available, because the application is st
 Go to the projects GitHub page. There you can find the HTTPS/SSH link you need to clone the Git repository. If you need more information on how to clone a GitHub repository, plase have a look at [how to set up Git](https://help.github.com/articles/set-up-git/).
 
 ## The User Interface
+![](https://github.com/h3tch/ProtoGL/tree/master/App/resources/wiki/app.png)
 
 ### Opening, Closing and Saving Tabs
 
