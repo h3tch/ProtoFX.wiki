@@ -4,7 +4,7 @@ ProtoGL is a tool for prototyping OpenGL based algorithms. It provides simple me
 This section will give a sort introduction into the application by showing you how to use the user interface and debugging tools.
 
 ## Download the Application
-First you need to download the application There are two ways to do that. You can download the binary files or clone the Git repository from GitHub and building the application yourself.
+First you need to download the application. There are two ways to do that. You can download the binary files or clone the Git repository from GitHub and building the application yourself.
 
 ### Binary Download
 
