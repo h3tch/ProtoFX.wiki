@@ -7,6 +7,7 @@ This section will give a sort introduction into the application by showing you h
 First you need to download the application. There are two ways to do that. You can download the binary files or clone the Git repository from GitHub and building the application yourself.
 
 ### Binary Download
+There are currently no binary downloads available, because the application is still in its beta-phase.
 
 ### Git Repository
 
