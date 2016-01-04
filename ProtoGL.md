@@ -16,17 +16,17 @@ Go to the projects GitHub page. There you can find the HTTPS/SSH link you need t
 ![](https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/app.png)
 
 ### Opening, Closing and Saving Tabs
-![](https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgNew.png)
+![](https://www.cg.tuwien.ac.at/mhecher/ProtoGL/wiki/ImgNew.png) Create a new tab.
 
-![](https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgClose.png)
+![](https://www.cg.tuwien.ac.at/mhecher/ProtoGL/wiki/ImgClose.png) Close the currently active tab.
 
-![](https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgOpen.png)
+![](https://www.cg.tuwien.ac.at/mhecher/ProtoGL/wiki/ImgOpen.png) Open an existing file.
 
-![](https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgSave.png)
+![](https://www.cg.tuwien.ac.at/mhecher/ProtoGL/wiki/ImgSave.png) Save the currently selected tab to a new or existing file.
 
-![](https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgSaveAs.png)
+![](https://www.cg.tuwien.ac.at/mhecher/ProtoGL/wiki/ImgSaveAs.png) Save the currently active tab as a new file.
 
-![](https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgSaveAll.png)
+![](https://www.cg.tuwien.ac.at/mhecher/ProtoGL/wiki/ImgSaveAll.png) Save all tabs.
 
 ### Compile Samples
 
