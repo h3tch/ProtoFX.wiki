@@ -16,21 +16,35 @@ Go to the projects GitHub page. There you can find the HTTPS/SSH link you need t
 ![](https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/app.png)
 
 ### Opening, Closing and Saving Tabs
-![](https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgNew.png) Create a new tab.
+<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgNew.png" width="32"> Create a new tab.
 
-![](https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgClose.png) Close the currently active tab.
+<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgClose.png" width="32"> Close the currently selected tab.
 
-![](https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgOpen.png) Open an existing file.
+<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgOpen.png" width="32"> Open an existing file.
 
-![](https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgSave.png) Save the currently selected tab to a new or existing file.
+<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgSave.png" width="32"> Save the currently selected tab to a new or existing file.
 
-![](https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgSaveAs.png) Save the currently active tab as a new file.
+<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgSaveAs.png" width="32"> Save the currently selected tab as a new file.
 
-![](https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgSaveAll.png) Save all tabs.
+<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgSaveAll.png" width="32"> Save all tabs.
 
-### Compile Samples
+### Compile Tabs
+<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgRun.png" width="32"> Compile and run the currently selected tab.
 
-### Debug Samples
+### Debug Tabs
+<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgDbg.png" width="32"> Compile and debug the currently selected tab.
+
+<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgPick.png" width="32"> Pick a new pixel in the OpenGL view for debugging.
+
+### Compiler Output
+
+### Debug Variables
+
+### Resource View
+
+### Propertiy View
+
+## Compile And Debug Samples
 
 ## Basic Programming
 
