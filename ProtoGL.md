@@ -58,4 +58,9 @@ Go to the projects GitHub page. There you can find the HTTPS/SSH link you need t
 
 ### Rendering Technique Object
 
+### Preprocessor Keywords
+`#include "<filename>"` Include another file relative to the main file.
+
+`#define <keyword> <replacement>` Define a keyword that should be replaced.
+
 ### Plugins/Extensions
