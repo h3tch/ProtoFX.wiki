@@ -49,14 +49,38 @@ Go to the projects GitHub page. There you can find the HTTPS/SSH link you need t
 ## Basic Programming
 
 ### Memory Objects
+`buffer`
 
-### Memory Binding Objects
+`image`
+
+### Memory Input Objects
+`vertinput`
+
+`texture`
+
+`sampler`
+
+###Memory Output Objects
+`vertoutput`
 
 ### Shader Objects
+`shader vert`
+
+`shader tess`
+
+`shader eval`
+
+`shader geom`
+
+`shader frag`
+
+`shader comp`
 
 ### Rendering Pass Object
+`pass`
 
 ### Rendering Technique Object
+`tech`
 
 ### Preprocessor Keywords
 `#include "<filename>"` Include another file relative to the main file.
