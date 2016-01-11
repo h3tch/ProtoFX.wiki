@@ -37,6 +37,13 @@ Go to the projects GitHub page. There you can find the HTTPS/SSH link you need t
 <img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgPick.png" width="32"> Pick a new pixel in the OpenGL view for debugging.
 
 ### Compiler Output
+The `Compiler Output` table summarizes all errors that occured during compile and runtime time. A double click on the error will jump to the respective line in the code. Runtime errors are marked with a text in the line column, indicating at which runtime stage the error occured (e.g., `render` means the error occured during rendering).
+
+`File` indicates in which file caused the error.
+
+`Line` indicates in which line in the file caused the error.
+
+`Description` of the raised error.
 
 ### Debug Variables
 
