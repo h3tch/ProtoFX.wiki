@@ -1,4 +1,4 @@
-<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/AppIcon.png" width="128" align="left">
+<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/AppIcon.png" width="80" align="left">
 ProtoFX is a tool for prototyping OpenGL based algorithms. It provides simple mechanisms to load geometry and textures and uses a basic scripting language. Furthermore, it alowes for GLSL shader debuging and GPU variable inspection, which makes it a powerful tool to OpenGL developers. ProtoFX is extendable via C# plugins (no DLLs necessary), making it easy to add custom code.
 
 # Getting Started
