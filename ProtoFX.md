@@ -84,7 +84,10 @@ ProtoFX `*.tech` files consist of a list of so called _objects_ which define how
 * `type` Optional. Can be `texture1D, texture2D, texture3D, texture1DArray` or `texture2DArray`. Otherwise the type will be derived from _width_, _height_, _depth_ and _length_.
 
 ### Memory Input Objects
-`vertinput`
+Memory input objects define how data can be accessed by shaders.
+
+`vertinput` Specify how to access buffer objects as vertex stream.
+* `attr buffer_name type_name length [stride] [offset] [divisor]` Attach a buffer object to a vertex attribuge. _attr_ can be specified multible times. Each time the attribute counter increases. So the first attribute specified by _attr_ will have index 0, the second 1, and so on. _buffer_name_ references an existing buffer object. _type_name_ specifies the variable type (e.g., float, int, uint, short, ushort, ...). _length_ the vector dimension of the type (e.g., 4 for vec4, 2 for vec2, 1 for float). _stride_ specifies the stride between input vectors. _offset_ specifies the offset into the buffer object where the first vector is located. _divisor_ if specified, a vector will be used for _divisor_ instances when using instanced drawing commands.
 
 `texture`
 
