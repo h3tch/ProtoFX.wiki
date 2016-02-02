@@ -53,7 +53,9 @@ The resource view allows you to view and inspect texture images and buffer data 
 ### Propertiy View
 In the property view you can view and update class instances like cameras, lights and other extensions.
 
-## Compile And Debug Samples
+### Search And Replace
+
+### Code Completion
 
 ## Basic Programming
 
@@ -69,7 +71,7 @@ In the property view you can view and update class instances like cameras, light
 
 `sampler`
 
-###Memory Output Objects
+### Memory Output Objects
 `vertoutput`
 
 ### Shader Objects
