@@ -20,19 +20,19 @@ Go to the projects GitHub page. There you can find the HTTPS/SSH link you need t
 
 <img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgClose.png" width="32"> Close the currently selected tab.
 
-<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgOpen.png" width="32"> Open an existing file.
+<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgOpen.png" width="32"> `Ctrl + O` Open an existing file.
 
-<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgSave.png" width="32"> Save the currently selected tab to a new or existing file.
+<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgSave.png" width="32"> `Ctrl + S` Save the currently selected tab to a new or existing file.
 
-<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgSaveAs.png" width="32"> Save the currently selected tab as a new file.
+<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgSaveAll.png" width="32"> `Ctrl + Shift + S` Save all tabs.
 
-<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgSaveAll.png" width="32"> Save all tabs.
+<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgSaveAs.png" width="32"> `Alt + S` Save the currently selected tab as a new file.
 
 ### Compile Tabs
-<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgRun.png" width="32"> Compile and run the currently selected tab.
+<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgRun.png" width="32"> `Ctrl + F5` Compile and run the currently selected tab.
 
 ### Debug Tabs
-<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgDbg.png" width="32"> Compile and debug the currently selected tab.
+<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgDbg.png" width="32"> `Ctrl + F6` Compile and debug the currently selected tab.
 
 <img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgPick.png" width="32"> Pick a new pixel in the OpenGL view for debugging.
 
