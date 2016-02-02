@@ -124,7 +124,21 @@ Shader object are defined as follows:
 * `comp` annotation specifies a compute shader.
 
 ### Rendering Pass Object
-`pass`
+`pass` Combine shaders and resources to create a rendering pass.
+* `vert` 
+* `tess` 
+* `eval` 
+* `geom` 
+* `frag` 
+* `comp` 
+* `tex`
+* `samp`
+* `fragout`
+* `vertout`
+* `exec`
+* `compute`
+* `draw`
+* **OpenGL Calls**
 
 ### Rendering Technique Object
 `tech` Combines passes into a single rendering technique.
