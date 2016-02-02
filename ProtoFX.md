@@ -62,6 +62,7 @@ To replace a certain string, eather place the caret at a word or select a specif
 Simply press `Ctrl + Space` to open the code completion dialalog. This dialog provides all possible keywords that could be used in the current situaltion. Note that errors in the code might cause the code completion dialog to provide wrong keywords or to not be shown at all.
 
 ## Basic Programming
+ProtoFX `*.tech` files consist of a list of so called _objects_ which define how to allocate and initialize resources or how to bind them together. The order is critical! If an object references (binds) another object, the referenced object must have been defined before in the code. Objects can be categorized as follows:
 
 ### Memory Objects
 `buffer`
