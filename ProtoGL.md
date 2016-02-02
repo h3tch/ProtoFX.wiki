@@ -1,4 +1,4 @@
-ProtoGL is a tool for prototyping OpenGL based algorithms. It provides simple mechanisms to load geometry and textures and uses a basic scripting language. Furthermore, it alowes for GLSL shader debuging and GPU variable inspection, which makes it a powerful tool to OpenGL developers. ProtoGL is extendable via C# plugins (no DLLs necessary), making it easy to add custom code.
+ProtoFX is a tool for prototyping OpenGL based algorithms. It provides simple mechanisms to load geometry and textures and uses a basic scripting language. Furthermore, it alowes for GLSL shader debuging and GPU variable inspection, which makes it a powerful tool to OpenGL developers. ProtoFX is extendable via C# plugins (no DLLs necessary), making it easy to add custom code.
 
 # Getting Started
 This section will give a sort introduction into the application by showing you how to use the user interface and debugging tools.
