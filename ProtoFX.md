@@ -95,7 +95,7 @@ Objects can be categorized as follows:
 Memory input objects define how data can be accessed by shaders.
 
 `vertinput` Specify how to access buffer objects as vertex stream.
-* `attr` `buffer_name type_name length [stride] [offset] [divisor]` Attach a buffer object to a vertex attribuge. _attr_ can be specified multible times. Each time the attribute counter increases. So the first attribute specified by _attr_ will have index 0, the second 1, and so on. _buffer_name_ references an existing buffer object. _type_name_ specifies the variable type (e.g., float, int, uint, short, ushort, ...). _length_ the vector dimension of the type (e.g., 4 for vec4, 2 for vec2, 1 for float). _stride_ specifies the stride between input vectors. _offset_ specifies the offset into the buffer object where the first vector is located. _divisor_ if specified, a vector will be used for _divisor_ instances when using instanced drawing commands (see also [here](https://www.opengl.org/sdk/docs/man/html/glVertexAttribDivisor.xhtml)).
+* `attr` `buffer_name type_name length [stride] [offset] [divisor]` Attach a buffer object to a vertex attribute. _attr_ can be specified multible times. Each time the attribute counter increases. So the first attribute specified by _attr_ will have index 0, the second 1, and so on. _buffer_name_ references an existing buffer object. _type_name_ specifies the variable type (e.g., float, int, uint, short, ushort, ...). _length_ the vector dimension of the type (e.g., 4 for vec4, 2 for vec2, 1 for float). _stride_ specifies the stride between input vectors. _offset_ specifies the offset into the buffer object where the first vector is located. _divisor_ if specified, a vector will be used for _divisor_ instances when using instanced drawing commands (see also [here](https://www.opengl.org/sdk/docs/man/html/glVertexAttribDivisor.xhtml)).
 
 `sampler` How to sample image data in a shader (optional).
 * `magfilter` How to interpolate image data if an image pixel is bigger than a screen pixel. Must be either _linear_ (linear interpolation between neighboring pixels) or _nearest_.
@@ -113,23 +113,22 @@ Memory input objects define how data can be accessed by shaders.
 `fragoutput`
 
 ### Shader Objects
-`shader vert`
+Shader object are defined as follows:
 
-`shader tess`
-
-`shader eval`
-
-`shader geom`
-
-`shader frag`
-
-`shader comp`
+`shader [vert|tess|eval|geom|frag|comp] shader_name { /*GLSL code*/ }`
+* `vert` annotation specifies a vertex shader.
+* `tess` annotation specifies a tesselation control shader.
+* `eval` annotation specifies a tesselation evaluation shader.
+* `geom` annotation specifies a geometry shader.
+* `frag` annotation specifies a fragment shader.
+* `comp` annotation specifies a compute shader.
 
 ### Rendering Pass Object
 `pass`
 
 ### Rendering Technique Object
-`tech`
+`tech` Combines passes into a single rendering technique.
+* `pass` Attach a pass object to the technique object. _pass_ can be specified multible times. Passes are then executed in the order they were listed.
 
 ### Preprocessor Keywords
 `#include "<filename>"` Include another file relative to the main file.
