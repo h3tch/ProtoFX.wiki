@@ -78,7 +78,7 @@ Objects can be categorized as follows:
 ### Memory Objects
 `buffer` Allocate buffer memory on the GPU.
 * `size` The size of the buffer memory in bytes (optional if a file with data is also specified). In case both, a _file_ and _size_ are set _size_ bytes will be allocated.
-* `txt` Loads data from the specified _txt_ object (or file if a _txt_ object is not pressent). Note, that the data will not by converted after loading.
+* `txt` Loads data from the specified _txt_ object (or file if a _txt_ object is not present). Note, that the data will not by converted after loading.
 * `usage` Driver usage hint. See OpenGL documentation on [glBufferData usage argument](https://www.opengl.org/sdk/docs/man/html/glBufferData.xhtml).
 * `xml` Load data from the specified _xml_ file. This command must specify the filename and the node-path to load. E.g., `xml "geom/cube.xml" data/position`.
 
@@ -117,8 +117,8 @@ Shader object are defined as follows:
 
 `shader [vert|tess|eval|geom|frag|comp] shader_name { /*GLSL code*/ }`
 * `vert` annotation specifies a vertex shader.
-* `tess` annotation specifies a tesselation control shader.
-* `eval` annotation specifies a tesselation evaluation shader.
+* `tess` annotation specifies a tessellation control shader.
+* `eval` annotation specifies a tessellation evaluation shader.
 * `geom` annotation specifies a geometry shader.
 * `frag` annotation specifies a fragment shader.
 * `comp` annotation specifies a compute shader.
@@ -142,7 +142,7 @@ Shader object are defined as follows:
 
 ### Rendering Technique Object
 `tech` Combines passes into a single rendering technique.
-* `pass` Attach a pass object to the technique object. _pass_ can be specified multible times. Passes are then executed in the order they were listed.
+* `pass` Attach a pass object to the technique object. _pass_ can be specified multiple times. Passes are then executed in the order they were listed.
 
 ### Preprocessor Keywords
 `#include "<filename>"` Include another file relative to the main file.
