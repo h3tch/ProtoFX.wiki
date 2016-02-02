@@ -78,6 +78,8 @@ Simply press `Ctrl + Space` to open the code completion dialalog. This dialog pr
 ### Memory Output Objects
 `vertoutput`
 
+`fragoutput`
+
 ### Shader Objects
 `shader vert`
 
