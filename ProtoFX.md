@@ -68,9 +68,20 @@ Simply press `Ctrl + Space` to open the code completion dialog. This dialog prov
 ProtoFX `*.tech` files consist of a list of so called _objects_ which define how to allocate and initialize resources or how to bind them together. The order is critical! If an object references (binds) another object, the referenced object must have been defined before in the code. Objects can be categorized as follows:
 
 ### Memory Objects
-`buffer`
+`buffer` Allocate buffer memory on the GPU.
+* `size` The size of the buffer memory in bytes (optional if a file with data is also specified). In case both, a _file_ and _size_ are set _size_ bytes will be allocated.
+* `txt` Loads data from the specified _txt_ object (or file if a _txt_ object is not pressent). Note, that the data will not by converted after loading.
+* `usage` Driver usage hint. See OpenGL documentation on [glBufferData usage argument](https://www.opengl.org/sdk/docs/man/html/glBufferData.xhtml).
+* `xml` Load data from the specified _xml_ file. This command must specify the filename and the node-path to load. E.g., `xml "geom/cube.xml" data/position`.
 
-`image`
+`image` Allocate image memory on the GPU.
+* `width` The _width_ of the image data to be allocated (optional if a file is also provided).
+* `height` The _height_ of the image data to be allocated (optional if a file is also provided).
+* `depth` The _depth_ of the image data to be allocated (optional if a file is also provided).
+* `length` Same as `depth`, but specifies an image array instead of a 3D image.
+* `file` An image file (or files) to by loaded into memory. Each file is loaded into a new layer of the image.
+* `format` The texture format. Valid formats include `r8, r8i, r8ui, r16, r16i, r16ui, r16f, r32i, r32ui, r32f, rg8, rg8i, rg8ui, rg16, rg16i, rg16ui, rg16f, rg32i, rg32ui, rg32f, rgb8, rgb8i, rgb8ui, rgb16, rgb16i, rgb16ui, rgb16f, rgb32i, rgb32ui, rgb32f, rgba8, rgba8i, rgba8ui, rgba16, rgba16i, rgba16ui, rgba16f, rgba32i, rgba32ui` and `rgba32f`.
+* `type` Optional. Can be `texture1D, texture2D, texture3D, texture1DArray` or `texture2DArray`. Otherwise the type will be derived from _width_, _height_, _depth_ and _length_.
 
 ### Memory Input Objects
 `vertinput`
