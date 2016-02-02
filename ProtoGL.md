@@ -48,8 +48,10 @@ The `Compiler Output` table summarizes all errors that occured during compile an
 ### Debug Variables
 
 ### Resource View
+The resource view allows you to view and inspect texture images and buffer data created by the compiled effect technique.
 
 ### Propertiy View
+In the property view you can view and update class instances like cameras, lights and other extensions.
 
 ## Compile And Debug Samples
 
