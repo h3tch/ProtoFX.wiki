@@ -103,9 +103,9 @@ Memory input objects define how data can be accessed by shaders.
 * `wrap` Must be either _clampToBorder_, _clampToEdge_, _mirroredRepeat_ or _repeat_ (default).
 
 `texture` Which data shoud be accessed and how to access it in a shader.
-* `buff` Bind a buffer object to the texture using the buffer object name.
-* `img`
-* `samp`
+* `buff` Bind a buffer object to the texture using the buffer object name. Either _buff_ or _img_ has to be provided.
+* `img` Bind a image object to the texture using the image object name. Either _buff_ or _img_ has to be provided.
+* `samp` Bind a sampler object to the texture using the sampler object name (optional).
 
 ### Memory Output Objects
 `vertoutput`
