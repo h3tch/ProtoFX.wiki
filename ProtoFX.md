@@ -46,6 +46,7 @@ The `Compiler Output` table summarizes all errors that occured during compile an
 `Description` of the raised error.
 
 ### Debug Variables
+![](https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/DebugVariables.png)
 
 ### Resource View
 The resource view allows you to view and inspect texture images and buffer data created by the compiled effect technique.
