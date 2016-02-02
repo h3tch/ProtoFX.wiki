@@ -65,7 +65,15 @@ To replace a certain string, either place the caret at a word or select a specif
 Simply press `Ctrl + Space` to open the code completion dialog. This dialog provides all possible keywords that could be used in the current situation. Note that errors in the code might cause the code completion dialog to provide wrong keywords or to not be shown at all.
 
 ## Basic Programming
-ProtoFX `*.tech` files consist of a list of so called _objects_ which define how to allocate and initialize resources or how to bind them together. The order is critical! If an object references (binds) another object, the referenced object must have been defined before in the code. Objects can be categorized as follows:
+ProtoFX `*.tech` files consist of a list of so called _objects_ which define how to allocate and initialize resources or how to bind them together. The order is critical! If an object references (binds) another object, the referenced object must have been defined before in the code. Code blocks defining objects have the following syntax:
+
+`object_type [annotation] object_name {`<br>
+`command_type1 argument1 [argument2] [argument3] [...]`<br>
+`command_type2 argument1 [argument2] [argument3] [...]`<br>
+`...`<br>
+`}`<br>
+
+Objects can be categorized as follows:
 
 ### Memory Objects
 `buffer` Allocate buffer memory on the GPU.
@@ -89,12 +97,15 @@ Memory input objects define how data can be accessed by shaders.
 `vertinput` Specify how to access buffer objects as vertex stream.
 * `attr` `buffer_name type_name length [stride] [offset] [divisor]` Attach a buffer object to a vertex attribuge. _attr_ can be specified multible times. Each time the attribute counter increases. So the first attribute specified by _attr_ will have index 0, the second 1, and so on. _buffer_name_ references an existing buffer object. _type_name_ specifies the variable type (e.g., float, int, uint, short, ushort, ...). _length_ the vector dimension of the type (e.g., 4 for vec4, 2 for vec2, 1 for float). _stride_ specifies the stride between input vectors. _offset_ specifies the offset into the buffer object where the first vector is located. _divisor_ if specified, a vector will be used for _divisor_ instances when using instanced drawing commands (see also [here](https://www.opengl.org/sdk/docs/man/html/glVertexAttribDivisor.xhtml)).
 
-`sampler` Hap to sample image data in a shader (optional).
+`sampler` How to sample image data in a shader (optional).
 * `magfilter` How to interpolate image data if an image pixel is bigger than a screen pixel. Must be either _linear_ (linear interpolation between neighboring pixels) or _nearest_.
 * `minfilter` How to interpolate image data if an image pixel is smaller than a screen pixel. Must be either _linear_ (linear interpolation between neighboring pixels), _nearest_, _linearMipmapLinear_ (linear interpolation between neighboring pixels and linear interpolation between mipmaps), _linearMipmapNearest_, _nearestMipmapLinear_, _nearestMipmapNearest_.
 * `wrap` Must be either _clampToBorder_, _clampToEdge_, _mirroredRepeat_ or _repeat_ (default).
 
-`texture` How to access image data in a shader.
+`texture` Which data shoud be accessed and how to access it in a shader.
+* `buff` Bind a buffer object to the texture using the buffer object name.
+* `img`
+* `samp`
 
 ### Memory Output Objects
 `vertoutput`
