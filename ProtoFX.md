@@ -87,11 +87,14 @@ ProtoFX `*.tech` files consist of a list of so called _objects_ which define how
 Memory input objects define how data can be accessed by shaders.
 
 `vertinput` Specify how to access buffer objects as vertex stream.
-* `attr buffer_name type_name length [stride] [offset] [divisor]` Attach a buffer object to a vertex attribuge. _attr_ can be specified multible times. Each time the attribute counter increases. So the first attribute specified by _attr_ will have index 0, the second 1, and so on. _buffer_name_ references an existing buffer object. _type_name_ specifies the variable type (e.g., float, int, uint, short, ushort, ...). _length_ the vector dimension of the type (e.g., 4 for vec4, 2 for vec2, 1 for float). _stride_ specifies the stride between input vectors. _offset_ specifies the offset into the buffer object where the first vector is located. _divisor_ if specified, a vector will be used for _divisor_ instances when using instanced drawing commands.
+* `attr` `buffer_name type_name length [stride] [offset] [divisor]` Attach a buffer object to a vertex attribuge. _attr_ can be specified multible times. Each time the attribute counter increases. So the first attribute specified by _attr_ will have index 0, the second 1, and so on. _buffer_name_ references an existing buffer object. _type_name_ specifies the variable type (e.g., float, int, uint, short, ushort, ...). _length_ the vector dimension of the type (e.g., 4 for vec4, 2 for vec2, 1 for float). _stride_ specifies the stride between input vectors. _offset_ specifies the offset into the buffer object where the first vector is located. _divisor_ if specified, a vector will be used for _divisor_ instances when using instanced drawing commands (see also [here](https://www.opengl.org/sdk/docs/man/html/glVertexAttribDivisor.xhtml)).
 
-`texture`
+`sampler` Hap to sample image data in a shader (optional).
+* `magfilter` How to interpolate image data if an image pixel is bigger than a screen pixel. Must be either _linear_ (linear interpolation between neighboring pixels) or _nearest_.
+* `minfilter` How to interpolate image data if an image pixel is smaller than a screen pixel. Must be either _linear_ (linear interpolation between neighboring pixels), _nearest_, _linearMipmapLinear_ (linear interpolation between neighboring pixels and linear interpolation between mipmaps), _linearMipmapNearest_, _nearestMipmapLinear_, _nearestMipmapNearest_.
+* `wrap` Must be either _clampToBorder_, _clampToEdge_, _mirroredRepeat_ or _repeat_ (default).
 
-`sampler`
+`texture` How to access image data in a shader.
 
 ### Memory Output Objects
 `vertoutput`
