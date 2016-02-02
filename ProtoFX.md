@@ -109,8 +109,23 @@ Memory input objects define how data can be accessed by shaders.
 
 ### Memory Output Objects
 `vertoutput`
+* `buff`
+* `pause`
+* `resume`
 
 `fragoutput`
+* `color` Bind image as color output. Can be specified multible times. Each time the attribute counter increases. So the first attachment specified by _color_ will have index 0, the second 1, and so on.
+* `depth` Bind image as depth output.
+* `width` Optionally defines the width of the output image.
+* `height` Optionally defines the height of the output image.
+
+### External Code Objects
+`csharp` Compile external C# code.
+* `file` A list of filenames to be compiled.
+
+`instance` Instantiate and instance of a _csharp_ code object.
+* `class` `csharp_name class_name` Specify which class to instantiate. The class name must include the namespace (e.g., `external.code.Classname`).
+* `name` The instance name of the object (optional, default is the name of the object). This name is used to set uniform variables and buffers.
 
 ### Shader Objects
 Shader object are defined as follows:
