@@ -54,8 +54,12 @@ The resource view allows you to view and inspect texture images and buffer data 
 In the property view you can view and update class instances like cameras, lights and other extensions.
 
 ### Search And Replace
+To search for a string in the active tab, press `Ctrl + F` and start typing. The search will be case sensitive and search for whole words. The caret will change to a red color for as long as the application is in search mode.
+
+To replace a certain string, eather place the caret at a word or select a specific string in the code. Press `Ctrl + R` to start replacing the word or selected string in the currently active tab. This can also be combined with the search functionality when pressing `Ctrl + R` while in search mode.
 
 ### Code Completion
+Simply press `Ctrl + Space` to open the code completion dialalog. This dialog provides all possible keywords that could be used in the current situaltion. Note that errors in the code might cause the code completion dialog to provide wrong keywords or to not be shown at all.
 
 ## Basic Programming
 
