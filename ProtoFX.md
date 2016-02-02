@@ -108,14 +108,14 @@ Memory input objects define how data can be accessed by shaders.
 * `samp` Bind a sampler object to the texture using the sampler object name (optional).
 
 ### Memory Output Objects
-`vertoutput`
-* `buff`
-* `pause`
-* `resume`
+`vertoutput` Vertex output object (similar to OpenGL transform feedback). Used to store vertices from vertex or geometry shaders in buffer objects.
+* `buff` Attach buffer as vertex output. Can be specified multible times. Each time the attribute counter increases. So the first attachment specified by _buff_ will have index 0, the second 1, and so on.
+* `pause` If set to true, writing to the buffer objects will be paused after rendering pass execution. When resuming writing, vertices will ba appended to the end of the already stored vertex data.
+* `resume` Resume writing to the buffer objects when the rendering pass is executed. Only works if the vertex output object was set to _pause_ by another rendering pass. Otherwise begin writing at buffer index 0.
 
-`fragoutput`
-* `color` Bind image as color output. Can be specified multible times. Each time the attribute counter increases. So the first attachment specified by _color_ will have index 0, the second 1, and so on.
-* `depth` Bind image as depth output.
+`fragoutput` Fragment output object (similar to OpenGL framebuffers). Used to write fragment shader output into an image object.
+* `color` Attach image as color output. Can be specified multible times. Each time the attribute counter increases. So the first attachment specified by _color_ will have index 0, the second 1, and so on.
+* `depth` Attach image as depth output.
 * `width` Optionally defines the width of the output image.
 * `height` Optionally defines the height of the output image.
 
