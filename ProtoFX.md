@@ -77,55 +77,55 @@ Objects can be categorized as follows:
 
 ### Memory Objects
 `buffer` Allocate buffer memory on the GPU.
-* `size` The size of the buffer memory in bytes (optional if a file with data is also specified). In case both, a _file_ and _size_ are set _size_ bytes will be allocated.
-* `txt` Loads data from the specified _txt_ object (or file if a _txt_ object is not present). Note, that the data will not by converted after loading.
-* `usage` Driver usage hint. See OpenGL documentation on [glBufferData usage argument](https://www.opengl.org/sdk/docs/man/html/glBufferData.xhtml).
-* `xml` Load data from the specified _xml_ file. This command must specify the filename and the node-path to load. E.g., `xml "geom/cube.xml" data/position`.
+* `size` `int` <br> The size of the buffer memory in bytes (optional if a file with data is also specified). In case both, a _file_ and _size_ are set _size_ bytes will be allocated.
+* `txt` `txt_name` <br> Loads data from the specified _txt_ object (or file if a _txt_ object is not present). Note, that the data will not by converted after loading.
+* `usage` `usage_hint` <br> Driver usage hint. See OpenGL documentation on [glBufferData usage argument](https://www.opengl.org/sdk/docs/man/html/glBufferData.xhtml).
+* `xml` `filename node` <br> Load data from the specified _xml_ file. This command must specify the filename and the node-path to load. E.g., `xml "geom/cube.xml" data/position`.
 
 `image` Allocate image memory on the GPU.
-* `width` The _width_ of the image data to be allocated (optional if a file is also provided).
-* `height` The _height_ of the image data to be allocated (optional if a file is also provided).
-* `depth` The _depth_ of the image data to be allocated (optional if a file is also provided).
-* `length` Same as `depth`, but specifies an image array instead of a 3D image.
-* `file` An image file (or files) to by loaded into memory. Each file is loaded into a new layer of the image.
-* `format` The texture format. Valid formats include `r8, r8i, r8ui, r16, r16i, r16ui, r16f, r32i, r32ui, r32f, rg8, rg8i, rg8ui, rg16, rg16i, rg16ui, rg16f, rg32i, rg32ui, rg32f, rgb8, rgb8i, rgb8ui, rgb16, rgb16i, rgb16ui, rgb16f, rgb32i, rgb32ui, rgb32f, rgba8, rgba8i, rgba8ui, rgba16, rgba16i, rgba16ui, rgba16f, rgba32i, rgba32ui` and `rgba32f`.
-* `type` Optional. Can be `texture1D, texture2D, texture3D, texture1DArray` or `texture2DArray`. Otherwise the type will be derived from _width_, _height_, _depth_ and _length_.
+* `width` `int` <br> The _width_ of the image data to be allocated (optional if a file is also provided).
+* `height` `int` <br> The _height_ of the image data to be allocated (optional if a file is also provided).
+* `depth` `int` <br> The _depth_ of the image data to be allocated (optional if a file is also provided).
+* `length` `int` <br> Same as `depth`, but specifies an image array instead of a 3D image.
+* `file` `filename0 [filename1 ...]` <br> An image file (or files) to by loaded into memory. Each file is loaded into a new layer of the image.
+* `format` `pixel_format` <br> The texture format. Valid formats include `r8, r8i, r8ui, r16, r16i, r16ui, r16f, r32i, r32ui, r32f, rg8, rg8i, rg8ui, rg16, rg16i, rg16ui, rg16f, rg32i, rg32ui, rg32f, rgb8, rgb8i, rgb8ui, rgb16, rgb16i, rgb16ui, rgb16f, rgb32i, rgb32ui, rgb32f, rgba8, rgba8i, rgba8ui, rgba16, rgba16i, rgba16ui, rgba16f, rgba32i, rgba32ui` and `rgba32f`.
+* `type` `texture_type` <br> Optional. Can be `texture1D, texture2D, texture3D, texture1DArray` or `texture2DArray`. Otherwise the type will be derived from _width_, _height_, _depth_ and _length_.
 
 ### Memory Input Objects
 Memory input objects define how data can be accessed by shaders.
 
 `vertinput` Specify how to access buffer objects as vertex stream.
-* `attr` `buffer_name type_name length [stride] [offset] [divisor]` Attach a buffer object to a vertex attribute. _attr_ can be specified multible times. Each time the attribute counter increases. So the first attribute specified by _attr_ will have index 0, the second 1, and so on. _buffer_name_ references an existing buffer object. _type_name_ specifies the variable type (e.g., float, int, uint, short, ushort, ...). _length_ the vector dimension of the type (e.g., 4 for vec4, 2 for vec2, 1 for float). _stride_ specifies the stride between input vectors. _offset_ specifies the offset into the buffer object where the first vector is located. _divisor_ if specified, a vector will be used for _divisor_ instances when using instanced drawing commands (see also [here](https://www.opengl.org/sdk/docs/man/html/glVertexAttribDivisor.xhtml)).
+* `attr` `buffer_name type_name length [stride offset divisor]` <br> Attach a buffer object to a vertex attribute. _attr_ can be specified multible times. Each time the attribute counter increases. So the first attribute specified by _attr_ will have index 0, the second 1, and so on. _buffer_name_ references an existing buffer object. _type_name_ specifies the variable type (e.g., float, int, uint, short, ushort, ...). _length_ the vector dimension of the type (e.g., 4 for vec4, 2 for vec2, 1 for float). _stride_ specifies the stride between input vectors. _offset_ specifies the offset into the buffer object where the first vector is located. _divisor_ if specified, a vector will be used for _divisor_ instances when using instanced drawing commands (see also [here](https://www.opengl.org/sdk/docs/man/html/glVertexAttribDivisor.xhtml)).
 
 `sampler` How to sample image data in a shader (optional).
-* `magfilter` How to interpolate image data if an image pixel is bigger than a screen pixel. Must be either _linear_ (linear interpolation between neighboring pixels) or _nearest_.
-* `minfilter` How to interpolate image data if an image pixel is smaller than a screen pixel. Must be either _linear_ (linear interpolation between neighboring pixels), _nearest_, _linearMipmapLinear_ (linear interpolation between neighboring pixels and linear interpolation between mipmaps), _linearMipmapNearest_, _nearestMipmapLinear_, _nearestMipmapNearest_.
-* `wrap` Must be either _clampToBorder_, _clampToEdge_, _mirroredRepeat_ or _repeat_ (default).
+* `magfilter` `interpolation` <br> How to interpolate image data if an image pixel is bigger than a screen pixel. Must be either _linear_ (linear interpolation between neighboring pixels) or _nearest_.
+* `minfilter` `interpolation` <br> How to interpolate image data if an image pixel is smaller than a screen pixel. Must be either _linear_ (linear interpolation between neighboring pixels), _nearest_, _linearMipmapLinear_ (linear interpolation between neighboring pixels and linear interpolation between mipmaps), _linearMipmapNearest_, _nearestMipmapLinear_, _nearestMipmapNearest_.
+* `wrap` `mode` <br> Must be either _clampToBorder_, _clampToEdge_, _mirroredRepeat_ or _repeat_ (default).
 
 `texture` Which data shoud be accessed and how to access it in a shader.
-* `buff` Bind a buffer object to the texture using the buffer object name. Either _buff_ or _img_ has to be provided.
-* `img` Bind a image object to the texture using the image object name. Either _buff_ or _img_ has to be provided.
-* `samp` Bind a sampler object to the texture using the sampler object name (optional).
+* `buff` `buffer_name` <br> Bind a buffer object to the texture using the buffer object name. Either _buff_ or _img_ has to be provided.
+* `img` `image_name` <br> Bind a image object to the texture using the image object name. Either _buff_ or _img_ has to be provided.
+* `samp` `sampler_name` <br> Bind a sampler object to the texture using the sampler object name (optional).
 
 ### Memory Output Objects
 `vertoutput` Vertex output object (similar to OpenGL transform feedback). Used to store vertices from vertex or geometry shaders in buffer objects.
-* `buff` Attach buffer as vertex output. Can be specified multible times. Each time the attribute counter increases. So the first attachment specified by _buff_ will have index 0, the second 1, and so on.
-* `pause` If set to true, writing to the buffer objects will be paused after rendering pass execution. When resuming writing, vertices will ba appended to the end of the already stored vertex data.
-* `resume` Resume writing to the buffer objects when the rendering pass is executed. Only works if the vertex output object was set to _pause_ by another rendering pass. Otherwise begin writing at buffer index 0.
+* `buff` `buffer_name` <br> Attach buffer as vertex output. Can be specified multible times. Each time the attribute counter increases. So the first attachment specified by _buff_ will have index 0, the second 1, and so on.
+* `pause` `bool` <br> If set to true, writing to the buffer objects will be paused after rendering pass execution. When resuming writing, vertices will ba appended to the end of the already stored vertex data.
+* `resume` `bool` <br> Resume writing to the buffer objects when the rendering pass is executed. Only works if the vertex output object was set to _pause_ by another rendering pass. Otherwise begin writing at buffer index 0.
 
 `fragoutput` Fragment output object (similar to OpenGL framebuffers). Used to write fragment shader output into an image object.
-* `color` Attach image as color output. Can be specified multible times. Each time the attribute counter increases. So the first attachment specified by _color_ will have index 0, the second 1, and so on.
-* `depth` Attach image as depth output.
-* `width` Optionally defines the width of the output image.
-* `height` Optionally defines the height of the output image.
+* `color` `image_name` <br> Attach image as color output. Can be specified multible times. Each time the attribute counter increases. So the first attachment specified by _color_ will have index 0, the second 1, and so on.
+* `depth` `image_name` <br> Attach image as depth output.
+* `width` `int` <br> Optionally defines the width of the output image.
+* `height` `int` <br> Optionally defines the height of the output image.
 
 ### External Code Objects
 `csharp` Compile external C# code.
-* `file` A list of filenames to be compiled.
+* `file` `"filename1" ["filename2" ...]` <br> A list of filenames to be compiled.
 
 `instance` Instantiate and instance of a _csharp_ code object.
-* `class` `csharp_name class_name` Specify which class to instantiate. The class name must include the namespace (e.g., `external.code.Classname`).
-* `name` The instance name of the object (optional, default is the name of the object). This name is used to set uniform variables and buffers.
+* `class` `csharp_name class_name` <br> Specify which class to instantiate. The class name must include the namespace (e.g., `external.code.Classname`).
+* `name` `unique_name` <br> The instance name of the object (optional, default is the name of the object). This name is used to set uniform variables and buffers.
 
 ### Shader Objects
 Shader object are defined as follows:
@@ -140,24 +140,24 @@ Shader object are defined as follows:
 
 ### Rendering Pass Object
 `pass` Combine shaders and resources to create a rendering pass.
-* **`vert`** `shader_name` Vertex shader to be used in this pass.
-* **`tess`** `shader_name` Tesselation control shader to be used in this pass.
-* **`eval`** `shader_name` Tesselation evaluation shader to be used in this pass.
-* **`geom`** `shader_name` Geometry shader to be used in this pass.
-* **`frag`** `shader_name` Fragment shader to be used in this pass.
-* **`comp`** `shader_name` Compute shader to be used in this pass. Note that a compute shader cannot be used in combination with any other shader.
-* **`tex`** `texture_name texture_unit_index` Bind a texture bject to the specified texture unit.
-* **`samp`** `sampler_name texture_unit_index` Bind a sampler object to the specified texture unit.
-* **`fragout`** `fragoutput_name` Make the specified fragment output object the target for rendering results.
-* **`vertout`** `vertoutput_name` Make the specified vertex output object the target for vertex output stream from the shaders.
-* **`exec`** `instance_name` Use the specified instance in this pass. The `Update` method of the class will called after all OpenGL calls of the pass were executed.
+* **`vert`** `shader_name` <br> Vertex shader to be used in this pass.
+* **`tess`** `shader_name` <br> Tesselation control shader to be used in this pass.
+* **`eval`** `shader_name` <br> Tesselation evaluation shader to be used in this pass.
+* **`geom`** `shader_name` <br> Geometry shader to be used in this pass.
+* **`frag`** `shader_name` <br> Fragment shader to be used in this pass.
+* **`comp`** `shader_name` <br> Compute shader to be used in this pass. Note that a compute shader cannot be used in combination with any other shader.
+* **`tex`** `texture_name texture_unit_index` <br> Bind a texture bject to the specified texture unit.
+* **`samp`** `sampler_name texture_unit_index` <br> Bind a sampler object to the specified texture unit.
+* **`fragout`** `fragoutput_name` <br> Make the specified fragment output object the target for rendering results.
+* **`vertout`** `vertoutput_name` <br> Make the specified vertex output object the target for vertex output stream from the shaders.
+* **`exec`** `instance_name` <br> Use the specified instance in this pass. The `Update` method of the class will called after all OpenGL calls of the pass were executed.
 * **`compute`**
-* **`draw`** `vertinput_name primitive_type base_vertex vertex_count [base_instance] [instance_count]` <br> Draw geometry using only a vertex buffer. _primitive_type_ must be _points_, _lines_, _lineLoop_, _lineStrip_, _triangles_, _triangleFan_, _triangleStrip_ or _patch_.
-* **`draw`** `vertinput_name indexbuffer_name index_type primitive_type base_vertex base_index index_count [base_instance] [instance_count]` <br> Draw geometry using a vertex and index buffer. _index_type_ must be _ushort_ or _uint_.
+* **`draw`** `vertinput_name primitive_type base_vertex vertex_count [base_instance instance_count]` <br> Draw geometry using only a vertex buffer. _primitive_type_ must be _points_, _lines_, _lineLoop_, _lineStrip_, _triangles_, _triangleFan_, _triangleStrip_ or _patch_.
+* **`draw`** `vertinput_name indexbuffer_name index_type primitive_type base_vertex base_index index_count [base_instance instance_count]` <br> Draw geometry using a vertex and index buffer. _index_type_ must be _ushort_ or _uint_.
 * **`draw`** `callbuffer_name primitive_type [buffer_offset]` <br> Use indirect draw calls to draw geometry using only vertex buffers.
 * **`draw`** `indexbuffer_name callbuffer_name index_type primitive_type [buffer_offset]` <br> Use indirect draw calls to draw geometry using vertex and index buffers.
-* **`draw`** `vertoutput_name primitive_type [vertoutput_stream] [instance_count]` <br> Draw geometry using the results stored in a vertex output object. _vertoutput_stream_ lets you select an output stream other than 0.
-* **`OpenGL Calls`** Any OpenGL functions can be called in a pass to change the OpenGL state. They will be called in the order they were declared. To call an OpenGL function, you simple need to convert it from the format `glFunctionName(parameter0, parameter1, ...)` to `FunctionName parameter0 parameter1 ...`.
+* **`draw`** `vertoutput_name primitive_type [vertoutput_stream instance_count]` <br> Draw geometry using the results stored in a vertex output object. _vertoutput_stream_ lets you select an output stream other than 0.
+* **`OpenGL Calls`** <br> Any OpenGL functions can be called in a pass to change the OpenGL state. They will be called in the order they were declared. To call an OpenGL function, you simple need to convert it from the format `glFunctionName(parameter0, parameter1, ...)` to `FunctionName parameter0 parameter1 ...`.
 
 ### Rendering Technique Object
 `tech` Combines passes into a single rendering technique.
