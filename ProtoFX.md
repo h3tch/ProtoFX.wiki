@@ -152,12 +152,12 @@ Shader object are defined as follows:
 * **`vertout`** `vertoutput_name` Make the specified vertex output object the target for vertex output stream from the shaders.
 * **`exec`** `instance_name` Use the specified instance in this pass. The `Update` method of the class will called after all OpenGL calls of the pass were executed.
 * **`compute`**
-* **`draw`** `vertinput_name indexbuffer_name index_type primitive_type base_vertex base_index index_count [base_instance] [instance_count]` <br> Draw geometry using a vertex and index buffer.
-* **`draw`** `vertinput_name primitive_type base_vertex vertex_count [base_instance] [instance_count]` <br> Draw geometry using only a vertex buffer.
+* **`draw`** `vertinput_name primitive_type base_vertex vertex_count [base_instance] [instance_count]` <br> Draw geometry using only a vertex buffer. _primitive_type_ must be _points_, _lines_, _lineLoop_, _lineStrip_, _triangles_, _triangleFan_, _triangleStrip_ or _patch_.
+* **`draw`** `vertinput_name indexbuffer_name index_type primitive_type base_vertex base_index index_count [base_instance] [instance_count]` <br> Draw geometry using a vertex and index buffer. _index_type_ must be _ushort_ or _uint_.
 * **`draw`** `callbuffer_name primitive_type [buffer_offset]` <br> Use indirect draw calls to draw geometry using only vertex buffers.
 * **`draw`** `indexbuffer_name callbuffer_name index_type primitive_type [buffer_offset]` <br> Use indirect draw calls to draw geometry using vertex and index buffers.
-* **`draw`** `vertoutput_name primitive_type vertoutput_stream [instance_count]` <br> Draw geometry using the results stored in a vertex output buffer.
-* **`OpenGL Calls`** Any OpenGL functions can be called in a pass to change the OpenGL state. They will be called in the order they are declared. To call an OpenGL function, you simple need to convert it from the format `glFunctionName(parameter0, parameter1, ...)` to `FonctionName parameter0 parameter1 ...`.
+* **`draw`** `vertoutput_name primitive_type [vertoutput_stream] [instance_count]` <br> Draw geometry using the results stored in a vertex output object. _vertoutput_stream_ lets you select an output stream other than 0.
+* **`OpenGL Calls`** Any OpenGL functions can be called in a pass to change the OpenGL state. They will be called in the order they were declared. To call an OpenGL function, you simple need to convert it from the format `glFunctionName(parameter0, parameter1, ...)` to `FunctionName parameter0 parameter1 ...`.
 
 ### Rendering Technique Object
 `tech` Combines passes into a single rendering technique.
