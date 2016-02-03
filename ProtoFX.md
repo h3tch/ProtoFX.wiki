@@ -140,28 +140,28 @@ Shader object are defined as follows:
 
 ### Rendering Pass Object
 `pass` Combine shaders and resources to create a rendering pass.
-* `vert` `shader_name` Vertex shader to be used in this pass.
-* `tess` `shader_name` Tesselation control shader to be used in this pass.
-* `eval` `shader_name` Tesselation evaluation shader to be used in this pass.
-* `geom` `shader_name` Geometry shader to be used in this pass.
-* `frag` `shader_name` Fragment shader to be used in this pass.
-* `comp` `shader_name` Compute shader to be used in this pass. Note that a compute shader cannot be used in combination with any other shader.
-* `tex` `texture_name texture_unit_index` Bind a texture bject to the specified texture unit.
-* `samp` `sampler_name texture_unit_index` Bind a sampler object to the specified texture unit.
-* `fragout` `fragoutput_name` Make the specified fragment output object the target for rendering results.
-* `vertout` `vertoutput_name` Make the specified vertex output object the target for vertex output stream from the shaders.
-* `exec` `instance_name` Use the specified instance in this pass. The `Update` method of the class will called after all OpenGL calls of the pass were executed.
+* **`vert`** `shader_name` Vertex shader to be used in this pass.
+* **`tess`** `shader_name` Tesselation control shader to be used in this pass.
+* **`eval`** `shader_name` Tesselation evaluation shader to be used in this pass.
+* **`geom`** `shader_name` Geometry shader to be used in this pass.
+* **`frag`** `shader_name` Fragment shader to be used in this pass.
+* **`comp`** `shader_name` Compute shader to be used in this pass. Note that a compute shader cannot be used in combination with any other shader.
+* **`tex`** `texture_name texture_unit_index` Bind a texture bject to the specified texture unit.
+* **`samp`** `sampler_name texture_unit_index` Bind a sampler object to the specified texture unit.
+* **`fragout`** `fragoutput_name` Make the specified fragment output object the target for rendering results.
+* **`vertout`** `vertoutput_name` Make the specified vertex output object the target for vertex output stream from the shaders.
+* **`exec`** `instance_name` Use the specified instance in this pass. The `Update` method of the class will called after all OpenGL calls of the pass were executed.
 * `compute` 
-* `draw` `vertinput_name indexbuffer_name index_type primitive_type base_vertex base_index index_count [base_instance] [instance_count]`
-* `draw` `vertinput_name primitive_type base_vertex vertex_count [base_instance] [instance_count]`
-* `draw` `callbuffer_name primitive_type [buffer_offset]`
-* `draw` `indexbuffer_name callbuffer_name index_type primitive_type [buffer_offset]`
-* `draw` `vertoutput_name primitive_type vertoutput_stream [instance_count]`
-* **OpenGL Calls** Any OpenGL functions can be called in a pass to change the OpenGL state. They will be called in the order they are declared. To call an OpenGL function, you simple need to convert it from the format `glFunctionName(parameter0, parameter1, ...)` to `FonctionName parameter0 parameter1 ...`.
+* **`draw`** `vertinput_name indexbuffer_name index_type primitive_type base_vertex base_index index_count [base_instance] [instance_count]`
+* **`draw`** `vertinput_name primitive_type base_vertex vertex_count [base_instance] [instance_count]`
+* **`draw`** `callbuffer_name primitive_type [buffer_offset]`
+* **`draw`** `indexbuffer_name callbuffer_name index_type primitive_type [buffer_offset]`
+* **`draw`** `vertoutput_name primitive_type vertoutput_stream [instance_count]`
+* **`OpenGL Calls`** Any OpenGL functions can be called in a pass to change the OpenGL state. They will be called in the order they are declared. To call an OpenGL function, you simple need to convert it from the format `glFunctionName(parameter0, parameter1, ...)` to `FonctionName parameter0 parameter1 ...`.
 
 ### Rendering Technique Object
 `tech` Combines passes into a single rendering technique.
-* `pass` Attach a pass object to the technique object. _pass_ can be specified multiple times. Passes are then executed in the order they were listed.
+* **`pass`** `pass_name` Attach a pass object to the technique object. _pass_ can be specified multiple times. Passes are then executed in the order they were listed.
 
 ### Preprocessor Keywords
 `#include "<filename>"` Include another file relative to the main file.
