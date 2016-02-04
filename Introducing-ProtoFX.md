@@ -77,16 +77,16 @@ Objects can be categorized as follows:
 
 ### Memory Objects
 `buffer` Allocate buffer memory on the GPU.
-* **`size`** `int` <br> The size of the buffer memory in bytes (optional if a file with data is also specified). In case both, a _file_ and _size_ are set _size_ bytes will be allocated.
+* **`size`** `int_value` <br> The size of the buffer memory in bytes (optional if a file with data is also specified). In case both, a _file_ and _size_ are set _size_ bytes will be allocated.
 * **`txt`** `txt_name` <br> Loads data from the specified _txt_ object (or file if a _txt_ object is not present). Note, that the data will not by converted after loading (see also point _Text Object_).
 * **`usage`** `usage_hint` <br> Driver usage hint. See OpenGL documentation on [glBufferData usage argument](https://www.opengl.org/sdk/docs/man/html/glBufferData.xhtml).
 * **`xml`** `filename node` <br> Load data from the specified _xml_ file. This command must specify the filename and the node-path to load. E.g., `xml "geom/cube.xml" data/position`.
 
 `image` Allocate image memory on the GPU.
-* **`width`** `int` <br> The _width_ of the image data to be allocated (optional if a file is also provided).
-* **`height`** `int` <br> The _height_ of the image data to be allocated (optional if a file is also provided).
-* **`depth`** `int` <br> The _depth_ of the image data to be allocated (optional if a file is also provided).
-* **`length`** `int` <br> Same as `depth`, but specifies an image array instead of a 3D image.
+* **`width`** `int_value` <br> The _width_ of the image data to be allocated (optional if a file is also provided).
+* **`height`** `int_value` <br> The _height_ of the image data to be allocated (optional if a file is also provided).
+* **`depth`** `int_value` <br> The _depth_ of the image data to be allocated (optional if a file is also provided).
+* **`length`** `int_value` <br> Same as `depth`, but specifies an image array instead of a 3D image.
 * **`file`** `filename0 [filename1 ...]` <br> An image file (or files) to by loaded into memory. Each file is loaded into a new layer of the image.
 * **`format`** `pixel_format` <br> The texture format. Valid formats include `r8, r8i, r8ui, r16, r16i, r16ui, r16f, r32i, r32ui, r32f, rg8, rg8i, rg8ui, rg16, rg16i, rg16ui, rg16f, rg32i, rg32ui, rg32f, rgb8, rgb8i, rgb8ui, rgb16, rgb16i, rgb16ui, rgb16f, rgb32i, rgb32ui, rgb32f, rgba8, rgba8i, rgba8ui, rgba16, rgba16i, rgba16ui, rgba16f, rgba32i, rgba32ui` and `rgba32f`.
 * **`type`** `texture_type` <br> Optional. Can be `texture1D, texture2D, texture3D, texture1DArray` or `texture2DArray`. Otherwise the type will be derived from _width_, _height_, _depth_ and _length_.
@@ -116,8 +116,8 @@ Memory input objects define how data can be accessed by shaders.
 `fragoutput` Fragment output object (similar to OpenGL framebuffers). Used to write fragment shader output into an image object.
 * **`color`** `image_name` <br> Attach image as color output. Can be specified multible times. Each time the attribute counter increases. So the first attachment specified by _color_ will have index 0, the second 1, and so on.
 * **`depth`** `image_name` <br> Attach image as depth output.
-* **`width`** `int` <br> Optionally defines the width of the output image.
-* **`height`** `int` <br> Optionally defines the height of the output image.
+* **`width`** `int_value` <br> Optionally defines the width of the output image.
+* **`height`** `int_value` <br> Optionally defines the height of the output image.
 
 ### External Code Objects
 `csharp` Compile external C# code.
