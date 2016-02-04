@@ -179,3 +179,5 @@ Plugins can be writen in C# 4.0 compatible code. To be executable by ProtoFX, a 
 * and a delete method which will be called when the program exits or is recompiled<br> `public void Delete() { ... }`.
 
 Optionally a `public void EndPass(int program) { }` method can be provided, which will be executed at the end of a pass. To pass error string to ProtoFX, you can provide the method `public List<string> GetErrors() { ... }` which will be called after instantiation of the class.
+
+The _/csharp_ folder contains several samples of ProtoFX extensions.
