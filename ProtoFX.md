@@ -65,12 +65,12 @@ To replace a certain string, either place the caret at a word or select a specif
 Simply press `Ctrl + Space` to open the code completion dialog. This dialog provides all possible keywords that could be used in the current situation. Note that errors in the code might cause the code completion dialog to provide wrong keywords or to not be shown at all.
 
 ## Basic Programming
-ProtoFX `*.tech` files consist of a list of so called _objects_ which define how to allocate and initialize resources or how to bind them together. The order is critical! If an object references (binds) another object, the referenced object must have been defined before in the code. Code blocks defining objects have the following syntax:
+ProtoFX `*.tech` files consist of a list of so called _objects_ which define how to allocate and initialize resources or how to bind them together. The order is critical! If an object references (binds) another object, the referenced object must have been defined before in the code. Code blocks defining objects have the following syntax (except for shader and text objects):
 
 `object_type [annotation] object_name {`<br>
-`command_type1 argument1 [argument2] [argument3] [...]`<br>
-`command_type2 argument1 [argument2] [argument3] [...]`<br>
-`...`<br>
+`command_type1 argument1 [argument2 argument3 ...]`<br>
+`[command_type2 argument1 [argument2 argument3 ...]]`<br>
+`[...]`<br>
 `}`<br>
 
 Objects can be categorized as follows:
@@ -78,7 +78,7 @@ Objects can be categorized as follows:
 ### Memory Objects
 `buffer` Allocate buffer memory on the GPU.
 * **`size`** `int` <br> The size of the buffer memory in bytes (optional if a file with data is also specified). In case both, a _file_ and _size_ are set _size_ bytes will be allocated.
-* **`txt`** `txt_name` <br> Loads data from the specified _txt_ object (or file if a _txt_ object is not present). Note, that the data will not by converted after loading.
+* **`txt`** `txt_name` <br> Loads data from the specified _txt_ object (or file if a _txt_ object is not present). Note, that the data will not by converted after loading (see also point _Text Object_).
 * **`usage`** `usage_hint` <br> Driver usage hint. See OpenGL documentation on [glBufferData usage argument](https://www.opengl.org/sdk/docs/man/html/glBufferData.xhtml).
 * **`xml`** `filename node` <br> Load data from the specified _xml_ file. This command must specify the filename and the node-path to load. E.g., `xml "geom/cube.xml" data/position`.
 
@@ -151,7 +151,8 @@ Shader object are defined as follows:
 * **`fragout`** `fragoutput_name` <br> Make the specified fragment output object the target for rendering results.
 * **`vertout`** `vertoutput_name` <br> Make the specified vertex output object the target for vertex output stream from the shaders.
 * **`exec`** `instance_name` <br> Use the specified instance in this pass. The `Update` method of the class will called after all OpenGL calls of the pass were executed.
-* **`compute`**
+* **`compute`** `num_group_x num_group_y [num_group_z]` <br> Dispatch a compute call to execute a compute shader. A compute shader needs to be bound when using these functions (see also [OpenGL documentation](https://www.opengl.org/sdk/docs/man/html/glDispatchCompute.xhtml)).
+* **`compute`** `callbuffer_name` <br> Dispatch an indirect compute call to execute a compute shader (see also [OpenGL documentation](https://www.opengl.org/sdk/docs/man/html/glDispatchComputeIndirect.xhtml)).
 * **`draw`** `vertinput_name primitive_type base_vertex vertex_count [base_instance instance_count]` <br> Draw geometry using only a vertex buffer. _primitive_type_ must be _points_, _lines_, _lineLoop_, _lineStrip_, _triangles_, _triangleFan_, _triangleStrip_ or _patch_.
 * **`draw`** `vertinput_name indexbuffer_name index_type primitive_type base_vertex base_index index_count [base_instance instance_count]` <br> Draw geometry using a vertex and index buffer. _index_type_ must be _ushort_ or _uint_.
 * **`draw`** `callbuffer_name primitive_type [buffer_offset]` <br> Use indirect draw calls to draw geometry using only vertex buffers.
@@ -162,6 +163,9 @@ Shader object are defined as follows:
 ### Rendering Technique Object
 `tech` Combines passes into a single rendering technique.
 * **`pass`** `pass_name` Attach a pass object to the technique object. _pass_ can be specified multiple times. Passes are then executed in the order they were listed.
+
+### Text Object
+`text [annotation] name { /*Text*/ }`<br> Define a text object that can be referenced by other objects. Text objects are typically used as data input.
 
 ### Preprocessor Keywords
 `#include "<filename>"` Include another file relative to the main file.
