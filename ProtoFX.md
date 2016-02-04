@@ -173,3 +173,9 @@ Shader object are defined as follows:
 `#define <keyword> <replacement>` Define a keyword that should be replaced.
 
 ### Plugins/Extensions
+Plugins can be writen in C# 4.0 compatible code. To be executable by ProtoFX, a class needs to provide at least
+* a contructor of the format<br> `public ClassName(string name, Dictionary<string, string[]> commandList) { ... }`<br> where _name_ is the name defined in the ProtoFX code and _commandList_ is a dictionary of command keys and the respective argument lists.
+* an update method which will be called at the beginning of a pass<br> `public void Update(int program, int width, int height, int widthTex, int heightTex) { ... }`<br> where _program_ is the OpenGL program ID (which can also identify a pass), _width_ and _height_ provide the size of the OpenGL backbuffer, and _texWidth_ and _texHeight_ provide the size of the current render target.
+* and a delete method which will be called when the program exits or is recompiled<br> `public void Delete() { ... }`.
+
+Optionally a `public void EndPass(int program) { }` method can be provided, which will be executed at the end of a pass. To pass error string to ProtoFX, you can provide the method `public List<string> GetErrors() { ... }` which will be called after instantiation of the class.
