@@ -155,8 +155,8 @@ Shader object are defined as follows:
 * **`compute`** `callbuffer_name` <br> Dispatch an indirect compute call to execute a compute shader (see also [OpenGL documentation](https://www.opengl.org/sdk/docs/man/html/glDispatchComputeIndirect.xhtml)).
 * **`draw`** `vertinput_name` `primitive_type` `base_vertex` `vertex_count` `[base_instance instance_count]` <br> Draw geometry using only a vertex buffer. _primitive_type_ must be _points_, _lines_, _lineLoop_, _lineStrip_, _triangles_, _triangleFan_, _triangleStrip_ or _patch_.
 * **`draw`** `vertinput_name` `indexbuffer_name` `index_type` `primitive_type` `base_vertex` `base_index` `index_count` `[base_instance instance_count]` <br> Draw geometry using a vertex and index buffer. _index_type_ must be _ushort_ or _uint_.
-* **`draw`** `vertinput_name` `callbuffer_name` `primitive_type` `[buffer_offset]` <br> Use indirect draw calls to draw geometry using only vertex buffers.
-* **`draw`** `vertinput_name` `indexbuffer_name` `index_type` `callbuffer_name` `primitive_type` `[buffer_offset]` <br> Use indirect draw calls to draw geometry using vertex and index buffers.
+* **`draw`** `vertinput_name` `callbuffer_name` `primitive_type` `[buffer_offset]` `[draw_count]` `[stride]` <br> Use indirect draw calls to draw geometry using only vertex buffers.
+* **`draw`** `vertinput_name` `indexbuffer_name` `index_type` `callbuffer_name` `primitive_type` `[buffer_offset]` `[draw_count]` `[stride]` <br> Use indirect draw calls to draw geometry using vertex and index buffers.
 * **`draw`** `vertoutput_name` `primitive_type` `[vertoutput_stream instance_count]` <br> Draw geometry using the results stored in a vertex output object. _vertoutput_stream_ lets you select an output stream other than 0.
 * **`OpenGL Calls`** <br> Any OpenGL functions can be called in a pass to change the OpenGL state. They will be called in the order they were declared. To call an OpenGL function, you simple need to convert it from the format `glFunctionName(parameter0, parameter1, ...)` to `FunctionName parameter0 parameter1 ...`.
 
