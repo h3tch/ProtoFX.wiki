@@ -1,4 +1,4 @@
-<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/AppIcon.png" width="90" align="left">
+<img src="https://github.com/h3tch/ProtoFX/blob/master/App/resources/logoHighRes.png" width="90" align="left">
 ProtoFX is a tool for prototyping OpenGL based algorithms. It provides simple mechanisms to load geometry and textures and uses a basic scripting language. Furthermore, it allows for GLSL shader debugging and GPU variable inspection, which makes it a powerful tool to OpenGL developers. ProtoFX is extendable via C# plugins (no DLLs necessary), making it easy to add custom code.
 
 # Getting Started
@@ -14,28 +14,24 @@ There are currently no binary downloads available, because the application is st
 Go to the projects GitHub page. There you can find the HTTPS/SSH link you need to clone the Git repository. If you need more information on how to clone a GitHub repository, please have a look at [how to set up Git](https://help.github.com/articles/set-up-git/).
 
 ## The User Interface
-![](https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/CompilerOutput.png)
+![](https://github.com/h3tch/ProtoFX/blob/master/App/resources/wiki/Teaser.png)
 
 ### Opening, Closing and Saving Tabs
-<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgNew.png" width="32"> Create a new tab.
+<img src="https://github.com/h3tch/ProtoFX/blob/master/App/resources/ImgOpen.png" width="32"> `Ctrl + O` Open an existing file.
 
-<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgClose.png" width="32"> Close the currently selected tab.
+<img src="https://github.com/h3tch/ProtoFX/blob/master/App/resources/ImgSave.png" width="32"> `Ctrl + S` Save the currently selected tab to a new or existing file.
 
-<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgOpen.png" width="32"> `Ctrl + O` Open an existing file.
+<img src="https://github.com/h3tch/ProtoFX/blob/master/App/resources/ImgSaveAll.png" width="32"> `Ctrl + Shift + S` Save all tabs.
 
-<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgSave.png" width="32"> `Ctrl + S` Save the currently selected tab to a new or existing file.
-
-<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgSaveAll.png" width="32"> `Ctrl + Shift + S` Save all tabs.
-
-<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgSaveAs.png" width="32"> `Alt + S` Save the currently selected tab as a new file.
+<img src="https://github.com/h3tch/ProtoFX/blob/master/App/resources/ImgSaveAs.png" width="32"> `Alt + S` Save the currently selected tab as a new file.
 
 ### Compile Tabs
-<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgRun.png" width="32"> `F5` Compile and run the currently selected tab.
+<img src="https://github.com/h3tch/ProtoFX/blob/master/App/resources/ImgRun.png" width="32"> `F5` Compile and run the currently selected tab.
 
 ### Debug Tabs
-<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgDbg.png" width="32"> `F6` Compile and debug the currently selected tab.
+<img src="https://github.com/h3tch/ProtoFX/blob/master/App/resources/ImgDbg.png" width="32"> `F6` Compile and debug the currently selected tab.
 
-<img src="https://www.cg.tuwien.ac.at/~mhecher/ProtoGL/wiki/ImgPick.png" width="32"> Pick a new pixel in the OpenGL view for debugging.
+<img src="https://github.com/h3tch/ProtoFX/blob/master/App/resources/ImgPick.png" width="32"> Pick a new pixel in the OpenGL view for debugging.
 
 ### Compiler Output
 The `Compiler Output` table summarizes all errors that occurred during compile and runtime time. A double click on the error will jump to the respective line in the code. Runtime errors are marked with a text in the line column, indicating at which runtime stage the error occurred (e.g., `render` means the error occurred during rendering).
